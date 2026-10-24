@@ -1,0 +1,206 @@
+// تعريف جداول قاعدة البيانات (Models)
+// الحقول التي تأخذ قيماً محددة (الأدوار، الحالات...) مخزّنة كنص،
+// وقيمها المسموحة معرّفة في lib/constants.js
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ===================== المستخدمون (FR-01, FR-02) =====================
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  username     String   @unique
+  passwordHash String
+  role         String // ADMIN | STOREKEEPER
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  createdFormulas       Formula[]         @relation("FormulaCreatedBy")
+  approvedFormulas      Formula[]         @relation("FormulaApprovedBy")
+  acknowledgedConflicts Formula[]         @relation("FormulaConflictAckBy")
+  createdBatches        Batch[]
+  createdProduction     ProductionOrder[] @relation("ProductionCreatedBy")
+  executedProduction    ProductionOrder[] @relation("ProductionExecutedBy")
+  createdPurchases      PurchaseOrder[]   @relation("PurchaseCreatedBy")
+  decidedPurchases      PurchaseOrder[]   @relation("PurchaseDecidedBy")
+  receivedPurchases     PurchaseOrder[]   @relation("PurchaseReceivedBy")
+}
+
+// ===================== المواد (FR-04, FR-06, FR-20) =====================
+
+model Material {
+  id            Int     @id @default(autoincrement())
+  name          String
+  casNumber     String? @unique
+  unit          String // kg | g | L | mL
+  minStock      Float   @default(0)
+  hazardLevel   String // LOW | MEDIUM | HIGH
+  reactiveGroup String? // مفتاح من lib/incompatibility-rules.js
+  notes         String?
+
+  // بيانات GHS المجلوبة من PubChem (FR-06) - تُحفظ كـ JSON منظّم
+  ghsPictograms     String? // ["GHS05","GHS07"]
+  ghsSignalWord     String? // Danger | Warning
+  ghsHazards        String? // [{"code":"H314","text":"..."}]
+  ghsPrecautions    String? // ["P260","P280"]
+  ghsSource         String?
+  ghsFetchedAt      DateTime?
+
+  // ملخّص السلامة المولَّد بالذكاء الاصطناعي (FR-20, FR-22)
+  safetySummary     String?
+  safetySummaryAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  formulaItems  FormulaItem[]
+  batches       Batch[]
+  purchaseItems PurchaseOrderItem[]
+  consumptions  ProductionConsumption[]
+}
+
+// ===================== مواقع التخزين (FR-07) =====================
+
+model StorageLocation {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  type        String // GENERAL | ACIDS | BASES | FLAMMABLES | OXIDIZERS | COLD
+  description String?
+
+  batches Batch[]
+}
+
+// ===================== الخلطات (FR-08, FR-09, FR-10) =====================
+
+model Formula {
+  id          Int     @id @default(autoincrement())
+  code        String  @unique
+  name        String
+  description String?
+  status      String  @default("DRAFT") // DRAFT | APPROVED | ARCHIVED
+
+  // تأكيد المدير لتحذير التعارض الكيميائي (FR-10)
+  conflictAcknowledged Boolean   @default(false)
+  conflictAckById      Int?
+  conflictAckBy        User?     @relation("FormulaConflictAckBy", fields: [conflictAckById], references: [id])
+  conflictAckAt        DateTime?
+
+  createdById  Int?
+  createdBy    User?     @relation("FormulaCreatedBy", fields: [createdById], references: [id])
+  approvedById Int?
+  approvedBy   User?     @relation("FormulaApprovedBy", fields: [approvedById], references: [id])
+  approvedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  items            FormulaItem[]
+  productionOrders ProductionOrder[]
+}
+
+model FormulaItem {
+  id         Int      @id @default(autoincrement())
+  formulaId  Int
+  formula    Formula  @relation(fields: [formulaId], references: [id], onDelete: Cascade)
+  materialId Int
+  material   Material @relation(fields: [materialId], references: [id])
+  percentage Float
+
+  @@unique([formulaId, materialId])
+}
+
+// ===================== المخزون والدفعات (FR-12, FR-13, FR-14) =====================
+
+model Batch {
+  id              Int              @id @default(autoincrement())
+  code            String           @unique // مثل B-2026-0001 - سيُستخدم كرمز QR في الفصل الثاني
+  materialId      Int
+  material        Material         @relation(fields: [materialId], references: [id])
+  initialQuantity Float
+  quantity        Float // الكمية المتبقية
+  expiryDate      DateTime
+  receivedAt      DateTime         @default(now())
+  locationId      Int?
+  location        StorageLocation? @relation(fields: [locationId], references: [id])
+  purchaseOrderId Int?
+  purchaseOrder   PurchaseOrder?   @relation(fields: [purchaseOrderId], references: [id])
+  createdById     Int?
+  createdBy       User?            @relation(fields: [createdById], references: [id])
+  createdAt       DateTime         @default(now())
+
+  consumptions ProductionConsumption[]
+}
+
+// ===================== الإنتاج (FR-15, FR-16) =====================
+
+model ProductionOrder {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique // مثل PO-2026-0001
+  formulaId   Int
+  formula     Formula   @relation(fields: [formulaId], references: [id])
+  quantity    Float
+  plannedDate DateTime?
+  status      String    @default("NEW") // NEW | DONE | CANCELLED
+
+  createdById  Int
+  createdBy    User      @relation("ProductionCreatedBy", fields: [createdById], references: [id])
+  executedById Int?
+  executedBy   User?     @relation("ProductionExecutedBy", fields: [executedById], references: [id])
+  executedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  consumptions ProductionConsumption[]
+}
+
+// الدفعات التي خُصمت منها الكميات عند تنفيذ أمر الإنتاج (تتبّع الدفعات)
+model ProductionConsumption {
+  id                Int             @id @default(autoincrement())
+  productionOrderId Int
+  productionOrder   ProductionOrder @relation(fields: [productionOrderId], references: [id], onDelete: Cascade)
+  batchId           Int
+  batch             Batch           @relation(fields: [batchId], references: [id])
+  materialId        Int
+  material          Material        @relation(fields: [materialId], references: [id])
+  quantity          Float
+}
+
+// ===================== الشراء (FR-17, FR-18, FR-19) =====================
+
+model PurchaseOrder {
+  id           Int       @id @default(autoincrement())
+  code         String    @unique // مثل PR-2026-0001
+  supplier     String?
+  notes        String?
+  status       String    @default("NEW") // NEW | APPROVED | REJECTED | RECEIVED
+  rejectReason String?
+
+  createdById  Int
+  createdBy    User      @relation("PurchaseCreatedBy", fields: [createdById], references: [id])
+  decidedById  Int?
+  decidedBy    User?     @relation("PurchaseDecidedBy", fields: [decidedById], references: [id])
+  decidedAt    DateTime?
+  receivedById Int?
+  receivedBy   User?     @relation("PurchaseReceivedBy", fields: [receivedById], references: [id])
+  receivedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  items   PurchaseOrderItem[]
+  batches Batch[]
+}
+
+model PurchaseOrderItem {
+  id              Int           @id @default(autoincrement())
+  purchaseOrderId Int
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  materialId      Int
+  material        Material      @relation(fields: [materialId], references: [id])
+  quantity        Float
+
+  @@unique([purchaseOrderId, materialId])
+}

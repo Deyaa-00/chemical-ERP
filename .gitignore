@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# قاعدة البيانات المحلية وملفات Prisma المولّدة
+/dev.db*
+/generated/
+!.env.example
