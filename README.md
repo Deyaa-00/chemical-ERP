@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# نظام إدارة الخلطات الكيميائية والسلامة
 
-## Getting Started
+**Chemical Formula & Safety ERP**: منصة ويب لمعامل الكيماويات والمنظفات الصغيرة والمتوسطة.
+مشروع تخرج، الفصل الأول.
 
-First, run the development server:
+## التقنيات
+
+| الجزء | التقنية |
+|---|---|
+| الإطار (واجهة + خلفية) | Next.js 16 (App Router) + React 19 |
+| التصميم | Tailwind CSS 4 |
+| قاعدة البيانات | SQLite عبر Prisma 7 |
+| بيانات الخطورة | PubChem API (مجاني) |
+| مساعد السلامة | Claude API |
+
+## التشغيل لأول مرة
+
+يحتاج **Node.js** (نسخة LTS).
+
+```bash
+npm install
+```
+
+ثم انسخ ملف الإعدادات:
+
+```bash
+copy .env.example .env
+```
+
+افتح `.env` وضع قيمة عشوائية طويلة (32 حرفاً على الأقل) في `SESSION_SECRET`.
+لتفعيل مساعد السلامة الذكي ضع مفتاحك في `ANTHROPIC_API_KEY` (اختياري).
+
+أنشئ قاعدة البيانات والبيانات التجريبية:
+
+```bash
+npm run db:migrate
+```
+
+```bash
+npm run db:seed
+```
+
+شغّل المشروع:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ثم افتح http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+**الحسابات التجريبية** موجودة في `prisma/seed.mjs` (مدير وموظف مخزن).
+لإعادة قاعدة البيانات لحالتها الأولى: `npm run db:reset`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## هيكل المشروع
 
-## Learn More
+```
+app/                  الصفحات (View)
+  login/              صفحة الدخول
+  (app)/              كل الصفحات بعد الدخول، مع القائمة الجانبية
+actions/              العمليات على الخادم (Controller) - Server Actions
+lib/
+  services/           منطق العمل: PubChem، التعارض، المخزون، الإنتاج، الذكاء الاصطناعي
+  auth.js             المستخدم الحالي والتحقق من الصلاحيات
+  permissions.js      مصفوفة الصلاحيات
+  incompatibility-rules.js  جدول قواعد التعارض الكيميائي
+prisma/
+  schema.prisma       تعريف الجداول (Model)
+  seed.mjs            البيانات التجريبية
+components/           مكوّنات واجهة مشتركة
+proxy.js              فحص أولي للجلسة قبل كل طلب
+```
 
-To learn more about Next.js, take a look at the following resources:
+## المتطلبات الوظيفية المنفّذة
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+FR-01 إلى FR-21 كاملة: المستخدمون والصلاحيات، المواد مع جلب GHS من PubChem، مواقع التخزين،
+الخلطات مع فحص النسب والتعارض الكيميائي، الدفعات والتنبيهات وقاعدة FEFO، أوامر الإنتاج مع الخصم
+التلقائي، دورة الشراء، مساعد السلامة الذكي، واللوحة الرئيسية.
