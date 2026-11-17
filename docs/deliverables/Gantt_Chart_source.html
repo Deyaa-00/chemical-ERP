@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html><head><meta charset="utf-8"><title>Gantt</title>
+<style>
+body{margin:0;background:#fff;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#1f1f1f}
+.wrap{width:1640px;padding:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#e9eef5;border:1px solid #c7d0db;font-size:14px}
+.gi{display:flex;border:1px solid #b8c2cc;border-top:none;font-size:13px}
+.gt{width:794px;border-right:2px solid #9aa6b2;flex:none}
+table{border-collapse:collapse;width:794px;table-layout:fixed}
+th,td{height:30px;padding:0 6px;border-bottom:1px solid #dde3e9;border-right:1px solid #dde3e9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+th{background:#f3f5f8;font-weight:600;height:44px}
+th.tn{background:#fbe9a6}
+.num{color:#555;text-align:center;background:#f3f5f8}
+</style></head><body>
+<div class="wrap">
+<div class="bar"><b>Chemical ERP Project – Gantt Chart</b><span>Diaa Alahmad · Abdulrahman Alakhdar</span></div>
+<div class="gi">
+<div class="gt"><table id="tbl"><colgroup><col style="width:34px"><col style="width:380px"><col style="width:70px"><col style="width:80px"><col style="width:80px"><col style="width:150px"></colgroup>
+<tr><th class="num">#</th><th class="tn">Task Name</th><th>Duration</th><th>Start</th><th>Finish</th><th>Resource Names</th></tr></table></div>
+<div style="flex:1"><svg id="g" width="840" height="500" style="display:block"></svg></div>
+</div></div>
+<script>
+const T=[
+{n:"Sprint 00 – Scope Definition, Requirements & Design",s:"2026-10-03",f:"2026-10-23",r:"Diaa, Abdulrahman"},
+{n:"Presentation 01 (First Seminar)",s:"2026-11-03",f:"2026-11-03",r:"Diaa, Abdulrahman",ms:1},
+{n:"Sprint 01 – Implementing the Core System",s:"2026-11-04",f:"2026-11-25",r:"Diaa, Abdulrahman",sum:1},
+{n:"Auth, Users & Permissions",s:"2026-11-04",f:"2026-11-25",r:"Diaa",sub:1},
+{n:"Materials & GHS Lookup (PubChem)",s:"2026-11-04",f:"2026-11-25",r:"Diaa",sub:1},
+{n:"Formulas & Incompatibility Check",s:"2026-11-04",f:"2026-11-25",r:"Abdulrahman",sub:1},
+{n:"Batches, Alerts & FEFO",s:"2026-11-04",f:"2026-11-25",r:"Abdulrahman",sub:1},
+{n:"Production & Purchasing",s:"2026-11-04",f:"2026-11-25",r:"Diaa, Abdulrahman",sub:1},
+{n:"Sprint 02 – AI Safety Summary & Evaluation",s:"2026-11-26",f:"2026-12-09",r:"Diaa, Abdulrahman"},
+{n:"Sprint 03 – Responsive UI (Mobile)",s:"2026-12-10",f:"2026-12-16",r:"Abdulrahman"},
+{n:"Presentation 02",s:"2026-12-17",f:"2026-12-17",r:"Diaa, Abdulrahman",ms:1},
+{n:"Sprint 04 – Automated Testing & Integration",s:"2026-12-18",f:"2026-12-31",r:"Diaa, Abdulrahman"},
+{n:"Documentation (Thesis)",s:"2027-01-01",f:"2027-01-07",r:"Abdulrahman, Diaa"},
+{n:"Technical Interview",s:"2027-01-08",f:"2027-01-08",r:"Diaa, Abdulrahman",ms:1}];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const D=s=>new Date(s+"T00:00:00Z"),day=864e5,t0=D("2026-10-03"),P=7,H=44,R=31;
+const fmt=s=>{const d=D(s);return String(d.getUTCDate()).padStart(2,"0")+"-"+M[d.getUTCMonth()]+"-"+String(d.getUTCFullYear()).slice(2)};
+const x=s=>Math.round((D(s)-t0)/day)*P;
+const tb=document.getElementById("tbl");
+T.forEach((t,i)=>{const n=Math.round((D(t.f)-D(t.s))/day)+1;const tr=document.createElement("tr");
+tr.innerHTML=`<td class="num">${i+1}</td><td style="${t.sub?"padding-left:22px":"font-weight:600"}">${t.sub?"└ ":t.sum?"◢ ":""}${t.n}</td><td>${n} day${n>1?"s":""}</td><td>${fmt(t.s)}</td><td>${fmt(t.f)}</td><td>${t.r}</td>`;tb.appendChild(tr)});
+const g=document.getElementById("g"),W=840,Ht=H+T.length*R+1;g.setAttribute("height",Ht);
+let h=`<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#185FA5"/></marker></defs><rect width="${W}" height="${H}" fill="#f3f5f8"/>`;
+for(let k=0;k<17;k++){const xx=k*7*P;if(k%2)h+=`<rect x="${xx}" y="${H}" width="${7*P}" height="${Ht-H}" fill="#eef3fa"/>`;const d=new Date(t0.getTime()+k*7*day);h+=`<text x="${xx+4}" y="${H-8}" font-size="12" fill="#333">${d.getUTCDate()}</text><line x1="${xx}" y1="22" x2="${xx}" y2="${H}" stroke="#c7d0db"/>`}
+[["October","2026-10-03"],["November","2026-11-01"],["December","2026-12-01"],["January","2027-01-01"]].forEach(([m,s])=>{const xx=Math.max(0,x(s));h+=`<line x1="${xx}" y1="0" x2="${xx}" y2="22" stroke="#9aa6b2"/><text x="${xx+6}" y="16" font-size="13" font-weight="600" fill="#1f1f1f">${m}</text>`});
+h+=`<line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#9aa6b2"/><line x1="0" y1="22" x2="${W}" y2="22" stroke="#c7d0db"/>`;
+const yc=i=>H+i*R+R/2,xe=t=>x(t.f)+P;
+[[0,1],[1,2],[2,8],[8,9],[9,10],[10,11],[11,12],[12,13]].forEach(([a,b])=>{const ta=T[a],tb2=T[b];const sx=ta.ms?x(ta.s)+P/2:xe(ta)-2;const tx=tb2.ms?x(tb2.s)-4:x(tb2.s);h+=`<path d="M${sx} ${yc(a)+(ta.ms?7:6)}V${yc(b)}H${Math.max(tx,sx+6)}" fill="none" stroke="#185FA5" stroke-width="1" marker-end="url(#a)"/>`});
+[3,4,5,6,7].forEach(b=>h+=`<path d="M${x(T[2].s)+4} ${yc(2)+6}V${yc(b)}H${x(T[b].s)+8}" fill="none" stroke="#185FA5" stroke-width="1" marker-end="url(#a)"/>`);
+T.forEach((t,i)=>{const y=yc(i);if(t.ms){const cx=x(t.s)+P/2;h+=`<path d="M${cx} ${y-7}L${cx+7} ${y}L${cx} ${y+7}L${cx-7} ${y}z" fill="#555"/><text x="${cx+14}" y="${y+5}" font-size="13" font-weight="600" fill="#1f1f1f">${t.r}</text>`;}
+else if(t.sum){const a=x(t.s),b=xe(t);h+=`<rect x="${a}" y="${y-5}" width="${b-a}" height="6" fill="#444"/><path d="M${a} ${y-5}h6l-6 9z M${b} ${y-5}h-6l6 9z" fill="#444"/>`;}
+else{const a=x(t.s)+(t.sub?8:0),b=xe(t);h+=`<rect x="${a}" y="${y-7}" width="${b-a}" height="14" rx="2" fill="#378ADD" stroke="#185FA5"/><text x="${b+6}" y="${y+5}" font-size="13" font-weight="600" fill="#1f1f1f">${t.r}</text>`;}});
+g.innerHTML=h;
+</script>
+</body></html>
