@@ -1,0 +1,904 @@
+{
+  "_note": "بيانات GHS مجلوبة من PubChem بتاريخ 2026-11-17 عبر lib/services/pubchem.js، يستخدمها prisma/seed.mjs",
+  "7681-52-9": {
+    "pictograms": [
+      "GHS05",
+      "GHS09"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      },
+      {
+        "code": "H318",
+        "text": "Causes serious eye damage"
+      },
+      {
+        "code": "H400",
+        "text": "Very toxic to aquatic life"
+      },
+      {
+        "code": "H410",
+        "text": "Very toxic to aquatic life with long lasting effects"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P264+P265",
+      "P273",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P317",
+      "P321",
+      "P363",
+      "P391",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 23665760 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "7647-01-0": {
+    "pictograms": [
+      "GHS04",
+      "GHS05",
+      "GHS06"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      },
+      {
+        "code": "H331",
+        "text": "Toxic if inhaled"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P261",
+      "P264",
+      "P271",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P363",
+      "P403+P233",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 313 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "1310-73-2": {
+    "pictograms": [
+      "GHS05"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P363",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 14798 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "77-92-9": {
+    "pictograms": [
+      "GHS07"
+    ],
+    "signalWord": "Warning",
+    "hazards": [
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      },
+      {
+        "code": "H335",
+        "text": "May cause respiratory irritation"
+      }
+    ],
+    "precautions": [
+      "P261",
+      "P264+P265",
+      "P271",
+      "P280",
+      "P304+P340",
+      "P305+P351+P338",
+      "P319",
+      "P337+P317",
+      "P403+P233",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 311 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "64-17-5": {
+    "pictograms": [
+      "GHS02"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H225",
+        "text": "Highly Flammable liquid and vapor"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P233",
+      "P240",
+      "P241",
+      "P242",
+      "P243",
+      "P280",
+      "P303+P361+P353",
+      "P370+P378",
+      "P403+P235",
+      "P501"
+    ],
+    "source": "PubChem CID 702 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "7722-84-1": {
+    "pictograms": [
+      "GHS03",
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H271",
+        "text": "May cause fire or explosion; strong Oxidizer"
+      },
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      },
+      {
+        "code": "H332",
+        "text": "Harmful if inhaled"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P220",
+      "P260",
+      "P261",
+      "P264",
+      "P270",
+      "P271",
+      "P280",
+      "P283",
+      "P301+P317",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P306+P360",
+      "P316",
+      "P317",
+      "P321",
+      "P330",
+      "P363",
+      "P370+P378",
+      "P371+P380+P375",
+      "P405",
+      "P420",
+      "P501"
+    ],
+    "source": "PubChem CID 784 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "1336-21-6": {
+    "pictograms": [
+      "GHS05",
+      "GHS09"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      },
+      {
+        "code": "H400",
+        "text": "Very toxic to aquatic life"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P273",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P363",
+      "P391",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 14923 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "7647-14-5": {
+    "pictograms": [
+      "GHS05"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H318",
+        "text": "Causes serious eye damage"
+      },
+      {
+        "code": "H412",
+        "text": "Harmful to aquatic life with long lasting effects"
+      }
+    ],
+    "precautions": [
+      "P264+P265",
+      "P273",
+      "P280",
+      "P305+P354+P338",
+      "P317",
+      "P501"
+    ],
+    "source": "PubChem CID 5234 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "7732-18-5": {
+    "pictograms": [],
+    "signalWord": null,
+    "hazards": [],
+    "precautions": [],
+    "source": "PubChem CID 962 - European Chemicals Agency (ECHA)"
+  },
+  "7664-38-2": {
+    "pictograms": [
+      "GHS05"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P363",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 1004 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "7664-93-9": {
+    "pictograms": [
+      "GHS05"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P363",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 1118 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "64-19-7": {
+    "pictograms": [
+      "GHS02",
+      "GHS05"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H226",
+        "text": "Flammable liquid and vapor"
+      },
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P233",
+      "P240",
+      "P241",
+      "P242",
+      "P243",
+      "P260",
+      "P264",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P303+P361+P353",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P363",
+      "P370+P378",
+      "P403+P235",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 176 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "144-62-7": {
+    "pictograms": [
+      "GHS07"
+    ],
+    "signalWord": "Warning",
+    "hazards": [
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H312",
+        "text": "Harmful in contact with skin"
+      }
+    ],
+    "precautions": [
+      "P264",
+      "P270",
+      "P280",
+      "P301+P317",
+      "P302+P352",
+      "P317",
+      "P321",
+      "P330",
+      "P362+P364",
+      "P501"
+    ],
+    "source": "PubChem CID 971 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "1310-58-3": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P270",
+      "P280",
+      "P301+P317",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P330",
+      "P363",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 14797 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "497-19-8": {
+    "pictograms": [
+      "GHS07"
+    ],
+    "signalWord": "Warning",
+    "hazards": [
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      }
+    ],
+    "precautions": [
+      "P264+P265",
+      "P280",
+      "P305+P351+P338",
+      "P337+P317"
+    ],
+    "source": "PubChem CID 10340 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "1344-09-8": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      },
+      {
+        "code": "H335",
+        "text": "May cause respiratory irritation"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P261",
+      "P264",
+      "P271",
+      "P280",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P319",
+      "P321",
+      "P363",
+      "P403+P233",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 23266 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "64-02-8": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H318",
+        "text": "Causes serious eye damage"
+      }
+    ],
+    "precautions": [
+      "P264",
+      "P264+P265",
+      "P270",
+      "P280",
+      "P301+P317",
+      "P305+P354+P338",
+      "P317",
+      "P330",
+      "P501"
+    ],
+    "source": "PubChem CID 6144 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "141-43-5": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H312",
+        "text": "Harmful in contact with skin"
+      },
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      },
+      {
+        "code": "H332",
+        "text": "Harmful if inhaled"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P261",
+      "P264",
+      "P270",
+      "P271",
+      "P280",
+      "P301+P317",
+      "P301+P330+P331",
+      "P302+P352",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P317",
+      "P321",
+      "P330",
+      "P362+P364",
+      "P363",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 700 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "102-71-6": {
+    "pictograms": [
+      "GHS07"
+    ],
+    "signalWord": "Warning",
+    "hazards": [
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      }
+    ],
+    "precautions": [
+      "P264+P265",
+      "P280",
+      "P305+P351+P338",
+      "P337+P317"
+    ],
+    "source": "PubChem CID 7618 - European Chemicals Agency (ECHA)"
+  },
+  "67-63-0": {
+    "pictograms": [
+      "GHS02",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H225",
+        "text": "Highly Flammable liquid and vapor"
+      },
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      },
+      {
+        "code": "H336",
+        "text": "May cause drowsiness or dizziness"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P233",
+      "P240",
+      "P241",
+      "P242",
+      "P243",
+      "P261",
+      "P264+P265",
+      "P271",
+      "P280",
+      "P303+P361+P353",
+      "P304+P340",
+      "P305+P351+P338",
+      "P319",
+      "P337+P317",
+      "P370+P378",
+      "P403+P233",
+      "P403+P235",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 3776 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "56-81-5": {
+    "pictograms": [],
+    "signalWord": null,
+    "hazards": [],
+    "precautions": [],
+    "source": "PubChem CID 753 - European Chemicals Agency (ECHA)"
+  },
+  "57-55-6": {
+    "pictograms": [],
+    "signalWord": null,
+    "hazards": [],
+    "precautions": [],
+    "source": "PubChem CID 1030 - European Chemicals Agency (ECHA)"
+  },
+  "67-64-1": {
+    "pictograms": [
+      "GHS02",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H225",
+        "text": "Highly Flammable liquid and vapor"
+      },
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      },
+      {
+        "code": "H336",
+        "text": "May cause drowsiness or dizziness"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P233",
+      "P240",
+      "P241",
+      "P242",
+      "P243",
+      "P261",
+      "P264+P265",
+      "P271",
+      "P280",
+      "P303+P361+P353",
+      "P304+P340",
+      "P305+P351+P338",
+      "P319",
+      "P337+P317",
+      "P370+P378",
+      "P403+P233",
+      "P403+P235",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 180 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "15630-89-4": {
+    "pictograms": [
+      "GHS03",
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H272",
+        "text": "May intensify fire; oxidizer"
+      },
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H318",
+        "text": "Causes serious eye damage"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P220",
+      "P264",
+      "P264+P265",
+      "P270",
+      "P280",
+      "P301+P317",
+      "P305+P354+P338",
+      "P317",
+      "P330",
+      "P370+P378",
+      "P501"
+    ],
+    "source": "PubChem CID 159762 - European Chemicals Agency (ECHA)"
+  },
+  "2893-78-9": {
+    "pictograms": [
+      "GHS03",
+      "GHS07",
+      "GHS09"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H272",
+        "text": "May intensify fire; oxidizer"
+      },
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      },
+      {
+        "code": "H335",
+        "text": "May cause respiratory irritation"
+      },
+      {
+        "code": "H400",
+        "text": "Very toxic to aquatic life"
+      },
+      {
+        "code": "H410",
+        "text": "Very toxic to aquatic life with long lasting effects"
+      }
+    ],
+    "precautions": [
+      "P210",
+      "P220",
+      "P261",
+      "P264",
+      "P264+P265",
+      "P270",
+      "P271",
+      "P273",
+      "P280",
+      "P301+P317",
+      "P304+P340",
+      "P305+P351+P338",
+      "P319",
+      "P330",
+      "P337+P317",
+      "P370+P378",
+      "P391",
+      "P403+P233",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 517202 - Regulation (EC) No 1272/2008 of the European Parliament and of the Council"
+  },
+  "7757-82-6": {
+    "pictograms": [],
+    "signalWord": null,
+    "hazards": [],
+    "precautions": [],
+    "source": "PubChem CID 24436 - European Chemicals Agency (ECHA)"
+  },
+  "9004-82-4": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H315",
+        "text": "Causes skin irritation"
+      },
+      {
+        "code": "H318",
+        "text": "Causes serious eye damage"
+      }
+    ],
+    "precautions": [
+      "P264",
+      "P264+P265",
+      "P280",
+      "P302+P352",
+      "P305+P354+P338",
+      "P317",
+      "P321",
+      "P332+P317",
+      "P362+P364"
+    ],
+    "source": "PubChem CID 23665884 - European Chemicals Agency (ECHA)"
+  },
+  "121-65-3": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H302",
+        "text": "Harmful if swallowed"
+      },
+      {
+        "code": "H314",
+        "text": "Causes severe skin burns and eye damage"
+      }
+    ],
+    "precautions": [
+      "P260",
+      "P264",
+      "P270",
+      "P280",
+      "P301+P317",
+      "P301+P330+P331",
+      "P302+P361+P354",
+      "P304+P340",
+      "P305+P354+P338",
+      "P316",
+      "P321",
+      "P330",
+      "P363",
+      "P405",
+      "P501"
+    ],
+    "source": "PubChem CID 8485 - European Chemicals Agency (ECHA)"
+  },
+  "4292-10-8": {
+    "pictograms": [
+      "GHS05",
+      "GHS07"
+    ],
+    "signalWord": "Danger",
+    "hazards": [
+      {
+        "code": "H315",
+        "text": "Causes skin irritation"
+      },
+      {
+        "code": "H318",
+        "text": "Causes serious eye damage"
+      },
+      {
+        "code": "H319",
+        "text": "Causes serious eye irritation"
+      },
+      {
+        "code": "H412",
+        "text": "Harmful to aquatic life with long lasting effects"
+      }
+    ],
+    "precautions": [
+      "P264",
+      "P264+P265",
+      "P273",
+      "P280",
+      "P302+P352",
+      "P305+P351+P338",
+      "P305+P354+P338",
+      "P317",
+      "P321",
+      "P332+P317",
+      "P337+P317",
+      "P362+P364",
+      "P501"
+    ],
+    "source": "PubChem CID 20280 - European Chemicals Agency (ECHA)"
+  }
+}

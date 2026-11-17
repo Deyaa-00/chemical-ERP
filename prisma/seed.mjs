@@ -4,12 +4,30 @@
 
 import "dotenv/config";
 import { randomBytes, scryptSync } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { PrismaClient } from "../generated/prisma/client.ts";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 
 const db = new PrismaClient({
   adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL }),
 });
+
+// بيانات GHS المجلوبة مسبقاً من PubChem لكل رقم CAS (الملف prisma/seed-ghs.json)
+// حتى تمتلئ بيانات الخطورة مباشرة دون الحاجة للإنترنت عند إعادة التعبئة
+const GHS_CACHE = JSON.parse(readFileSync(new URL("./seed-ghs.json", import.meta.url), "utf8"));
+
+function ghsFields(casNumber) {
+  const ghs = casNumber ? GHS_CACHE[casNumber] : null;
+  if (!ghs) return {};
+  return {
+    ghsPictograms: JSON.stringify(ghs.pictograms ?? []),
+    ghsSignalWord: ghs.signalWord ?? null,
+    ghsHazards: JSON.stringify(ghs.hazards ?? []),
+    ghsPrecautions: JSON.stringify(ghs.precautions ?? []),
+    ghsSource: ghs.source ?? null,
+    ghsFetchedAt: new Date(),
+  };
+}
 
 // نفس طريقة التشفير في lib/password.js
 function hashPassword(password) {
@@ -67,17 +85,37 @@ async function main() {
     { key: "hcl", name: "حمض الهيدروكلوريك 33%", casNumber: "7647-01-0", unit: "L", minStock: 20, hazardLevel: "HIGH", reactiveGroup: "ACIDS_STRONG" },
     { key: "naoh", name: "هيدروكسيد الصوديوم (صودا كاوية)", casNumber: "1310-73-2", unit: "kg", minStock: 25, hazardLevel: "HIGH", reactiveGroup: "BASES" },
     { key: "citric", name: "حمض الستريك", casNumber: "77-92-9", unit: "kg", minStock: 20, hazardLevel: "MEDIUM", reactiveGroup: "ACIDS_WEAK" },
-    { key: "sles", name: "لوريل إيثر سلفات الصوديوم (SLES)", casNumber: "68585-34-2", unit: "kg", minStock: 100, hazardLevel: "MEDIUM", reactiveGroup: "SURFACTANTS" },
+    { key: "sles", name: "لوريل إيثر سلفات الصوديوم (SLES)", casNumber: "9004-82-4", unit: "kg", minStock: 100, hazardLevel: "MEDIUM", reactiveGroup: "SURFACTANTS" },
     { key: "ethanol", name: "الإيثانول", casNumber: "64-17-5", unit: "L", minStock: 30, hazardLevel: "HIGH", reactiveGroup: "ALCOHOLS" },
     { key: "h2o2", name: "بيروكسيد الهيدروجين 35%", casNumber: "7722-84-1", unit: "L", minStock: 20, hazardLevel: "HIGH", reactiveGroup: "OXIDIZERS" },
     { key: "ammonia", name: "الأمونيا المائية 25%", casNumber: "1336-21-6", unit: "L", minStock: 10, hazardLevel: "HIGH", reactiveGroup: "AMMONIA_AMINES" },
     { key: "nacl", name: "كلوريد الصوديوم (ملح)", casNumber: "7647-14-5", unit: "kg", minStock: 50, hazardLevel: "LOW", reactiveGroup: "INERT" },
     { key: "water", name: "ماء منزوع الأيونات", casNumber: "7732-18-5", unit: "L", minStock: 200, hazardLevel: "LOW", reactiveGroup: "INERT" },
     { key: "lemon", name: "عطر الليمون", casNumber: null, unit: "kg", minStock: 5, hazardLevel: "LOW", reactiveGroup: "FRAGRANCES_DYES" },
+    // مواد إضافية شائعة في معامل المنظفات (ليصبح العدد 30 مادة لتجربة تقييم الذكاء الاصطناعي O9)
+    { key: "labsa", name: "حمض الدوديسيل بنزين سلفونيك (LABSA)", casNumber: "121-65-3", unit: "kg", minStock: 50, hazardLevel: "HIGH", reactiveGroup: "ACIDS_STRONG" },
+    { key: "h3po4", name: "حمض الفوسفوريك 85%", casNumber: "7664-38-2", unit: "L", minStock: 10, hazardLevel: "HIGH", reactiveGroup: "ACIDS_STRONG" },
+    { key: "h2so4", name: "حمض الكبريتيك 98%", casNumber: "7664-93-9", unit: "L", minStock: 10, hazardLevel: "HIGH", reactiveGroup: "ACIDS_STRONG" },
+    { key: "acetic", name: "حمض الأسيتيك (الخليك)", casNumber: "64-19-7", unit: "L", minStock: 15, hazardLevel: "HIGH", reactiveGroup: "ACIDS_WEAK" },
+    { key: "oxalic", name: "حمض الأوكساليك", casNumber: "144-62-7", unit: "kg", minStock: 5, hazardLevel: "MEDIUM", reactiveGroup: "ACIDS_WEAK" },
+    { key: "koh", name: "هيدروكسيد البوتاسيوم (بوتاس كاوي)", casNumber: "1310-58-3", unit: "kg", minStock: 20, hazardLevel: "HIGH", reactiveGroup: "BASES" },
+    { key: "na2co3", name: "كربونات الصوديوم (صودا آش)", casNumber: "497-19-8", unit: "kg", minStock: 50, hazardLevel: "MEDIUM", reactiveGroup: "BASES" },
+    { key: "silicate", name: "سيليكات الصوديوم", casNumber: "1344-09-8", unit: "kg", minStock: 30, hazardLevel: "HIGH", reactiveGroup: "BASES" },
+    { key: "edta", name: "EDTA رباعي الصوديوم", casNumber: "64-02-8", unit: "kg", minStock: 10, hazardLevel: "HIGH", reactiveGroup: "BASES" },
+    { key: "mea", name: "أحادي إيثانول أمين (MEA)", casNumber: "141-43-5", unit: "L", minStock: 10, hazardLevel: "HIGH", reactiveGroup: "AMMONIA_AMINES" },
+    { key: "tea", name: "ثلاثي إيثانول أمين (TEA)", casNumber: "102-71-6", unit: "L", minStock: 10, hazardLevel: "MEDIUM", reactiveGroup: "AMMONIA_AMINES" },
+    { key: "ipa", name: "الكحول الإيزوبروبيلي", casNumber: "67-63-0", unit: "L", minStock: 30, hazardLevel: "HIGH", reactiveGroup: "ALCOHOLS" },
+    { key: "glycerin", name: "الغليسرين", casNumber: "56-81-5", unit: "L", minStock: 20, hazardLevel: "LOW", reactiveGroup: "ALCOHOLS" },
+    { key: "pg", name: "بروبيلين غليكول", casNumber: "57-55-6", unit: "L", minStock: 20, hazardLevel: "LOW", reactiveGroup: "ALCOHOLS" },
+    { key: "acetone", name: "الأسيتون", casNumber: "67-64-1", unit: "L", minStock: 20, hazardLevel: "HIGH", reactiveGroup: "FLAMMABLE_SOLVENTS" },
+    { key: "percarb", name: "بيركربونات الصوديوم", casNumber: "15630-89-4", unit: "kg", minStock: 25, hazardLevel: "HIGH", reactiveGroup: "OXIDIZERS" },
+    { key: "nadcc", name: "ثنائي كلورو أيزوسيانورات الصوديوم (أقراص الكلور)", casNumber: "2893-78-9", unit: "kg", minStock: 10, hazardLevel: "HIGH", reactiveGroup: "HYPOCHLORITES" },
+    { key: "betaine", name: "لوراميدوبروبيل بيتائين (بيتائين)", casNumber: "4292-10-8", unit: "kg", minStock: 50, hazardLevel: "HIGH", reactiveGroup: "SURFACTANTS" },
+    { key: "na2so4", name: "كبريتات الصوديوم", casNumber: "7757-82-6", unit: "kg", minStock: 50, hazardLevel: "LOW", reactiveGroup: "INERT" },
   ];
   const materials = {};
   for (const { key, ...data } of materialData) {
-    materials[key] = await db.material.create({ data });
+    materials[key] = await db.material.create({ data: { ...data, ...ghsFields(data.casNumber) } });
   }
 
   // دفعات بتواريخ صلاحية متنوعة لتجربة التنبيهات:
@@ -96,6 +134,25 @@ async function main() {
     ["nacl", 100, 900, "general"],
     ["water", 1000, 365, "general"],
     ["lemon", 3, 120, "general"], // كمية تحت الحد الأدنى
+    ["labsa", 120, 400, "acids"],
+    ["h3po4", 25, 600, "acids"],
+    ["h2so4", 20, 700, "acids"],
+    ["acetic", 30, 365, "acids"],
+    ["oxalic", 10, 500, "acids"],
+    ["koh", 40, 365, "bases"],
+    ["na2co3", 150, 700, "bases"],
+    ["silicate", 60, 365, "bases"],
+    ["edta", 25, 500, "bases"],
+    ["mea", 20, 300, "bases"],
+    ["tea", 20, 300, "bases"],
+    ["ipa", 60, 600, "flammables"],
+    ["glycerin", 40, 500, "general"],
+    ["pg", 40, 500, "general"],
+    ["acetone", 40, 600, "flammables"],
+    ["percarb", 50, 200, "oxidizers"],
+    ["nadcc", 20, 300, "oxidizers"],
+    ["betaine", 120, 365, "general"],
+    ["na2so4", 200, 900, "general"],
   ];
   const year = today.getFullYear();
   let counter = 0;
