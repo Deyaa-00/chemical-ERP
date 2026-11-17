@@ -19,7 +19,8 @@ const STATUS_FILTERS = {
 
 export default async function InventoryPage({ searchParams }) {
   const user = await requirePermission("inventory.view");
-  const { status = "active", location = "", created } = await searchParams;
+  const { status = "active", location = "", created, updated, deleted } = await searchParams;
+  const canEdit = can(user.role, "batches.edit");
 
   const where = {};
   if (status === "active") Object.assign(where, { quantity: { gt: 0 }, expiryDate: { gte: startOfToday() } });
@@ -48,6 +49,16 @@ export default async function InventoryPage({ searchParams }) {
       {created && (
         <div className="mb-4">
           <Alert type="success">تم تسجيل الدفعة <span dir="ltr">{created}</span></Alert>
+        </div>
+      )}
+      {updated && (
+        <div className="mb-4">
+          <Alert type="success">تم تعديل الدفعة <span dir="ltr">{updated}</span></Alert>
+        </div>
+      )}
+      {deleted && (
+        <div className="mb-4">
+          <Alert type="success">تم حذف الدفعة <span dir="ltr">{deleted}</span></Alert>
         </div>
       )}
 
@@ -90,6 +101,7 @@ export default async function InventoryPage({ searchParams }) {
                 <th>تاريخ الصلاحية</th>
                 <th>الموقع</th>
                 <th>تاريخ الاستلام</th>
+                {canEdit && <th></th>}
               </tr>
             </thead>
             <tbody>
@@ -105,6 +117,11 @@ export default async function InventoryPage({ searchParams }) {
                   <td><ExpiryBadge batch={b} /></td>
                   <td>{b.location?.name ?? "—"}</td>
                   <td>{formatDate(b.receivedAt)}</td>
+                  {canEdit && (
+                    <td>
+                      <Link href={`/inventory/${b.id}/edit`} className="text-sm text-teal-700 hover:underline">تعديل</Link>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

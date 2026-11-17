@@ -8,6 +8,13 @@ import { PageHeader, StatusBadge, Alert, formatDate, formatNumber } from "@/comp
 import DecisionPanel from "./decision-panel";
 import ReceiveForm from "./receive-form";
 
+// عنوان تبويب المتصفح حسب السجل المعروض
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const record = await db.purchaseOrder.findUnique({ where: { id: Number(id) }, select: { code: true } });
+  return { title: record ? `طلب شراء ${record.code}` : "طلب غير موجود" };
+}
+
 export default async function PurchaseOrderPage({ params }) {
   const user = await requirePermission("purchases.view");
   const { id } = await params;
@@ -23,8 +30,12 @@ export default async function PurchaseOrderPage({ params }) {
   });
   if (!order) notFound();
 
-  const locations =
-    order.status === "APPROVED" ? await db.storageLocation.findMany({ orderBy: { name: "asc" } }) : [];
+  const canReceive = order.status === "APPROVED" || order.status === "PARTIAL";
+  const showReceived = order.status === "PARTIAL" || order.status === "RECEIVED";
+  const locations = canReceive ? await db.storageLocation.findMany({ orderBy: { name: "asc" } }) : [];
+  // المستلَم لكل مادة = مجموع دفعاتها من هذا الطلب (يدعم الاستلام على عدة شحنات)
+  const receivedOf = (materialId) =>
+    order.batches.filter((b) => b.materialId === materialId).reduce((sum, b) => sum + b.initialQuantity, 0);
 
   return (
     <>
@@ -58,24 +69,33 @@ export default async function PurchaseOrderPage({ params }) {
             <tr>
               <th>المادة</th>
               <th>الكمية المطلوبة</th>
-              {order.status === "RECEIVED" && <th>الدفعة المسجّلة</th>}
+              {showReceived && <th>المستلَم</th>}
+              {showReceived && <th>الدفعات المسجّلة</th>}
             </tr>
           </thead>
           <tbody>
             {order.items.map((item) => {
-              const batch = order.batches.find((b) => b.materialId === item.materialId);
+              const itemBatches = order.batches.filter((b) => b.materialId === item.materialId);
+              const got = receivedOf(item.materialId);
               return (
                 <tr key={item.id}>
                   <td>{item.material.name}</td>
                   <td>{formatNumber(item.quantity)} {UNITS[item.material.unit]}</td>
-                  {order.status === "RECEIVED" && (
+                  {showReceived && (
+                    <td className={got < item.quantity ? "text-amber-700" : "text-green-700"}>
+                      {formatNumber(got)} / {formatNumber(item.quantity)} {UNITS[item.material.unit]}
+                    </td>
+                  )}
+                  {showReceived && (
                     <td className="text-xs">
-                      {batch ? (
-                        <>
-                          <span className="font-mono" dir="ltr">{batch.code}</span>: {formatNumber(batch.initialQuantity)}{" "}
-                          {UNITS[item.material.unit]} (صلاحية {formatDate(batch.expiryDate)})
-                        </>
-                      ) : "—"}
+                      {itemBatches.length === 0
+                        ? "—"
+                        : itemBatches.map((batch) => (
+                            <div key={batch.id}>
+                              <span className="font-mono" dir="ltr">{batch.code}</span>: {formatNumber(batch.initialQuantity)}{" "}
+                              {UNITS[item.material.unit]} (صلاحية {formatDate(batch.expiryDate)})
+                            </div>
+                          ))}
                     </td>
                   )}
                 </tr>
@@ -92,14 +112,17 @@ export default async function PurchaseOrderPage({ params }) {
         <Alert type="info">بانتظار موافقة المدير.</Alert>
       )}
 
-      {order.status === "APPROVED" && can(user.role, "purchases.receive") && (
+      {canReceive && can(user.role, "purchases.receive") && (
         <ReceiveForm
           receiveAction={receivePurchaseOrder.bind(null, order.id)}
           locations={locations}
+          partial={order.status === "PARTIAL"}
           items={order.items.map((item) => ({
             id: item.id,
             materialName: item.material.name,
-            quantity: item.quantity,
+            unit: UNITS[item.material.unit],
+            ordered: item.quantity,
+            remaining: Math.max(item.quantity - receivedOf(item.materialId), 0),
           }))}
         />
       )}

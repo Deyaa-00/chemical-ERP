@@ -10,8 +10,16 @@ import { approveFormula, deleteFormula } from "@/actions/formulas";
 import { PageHeader, StatusBadge, Alert, formatDate } from "@/components/ui";
 import ConflictList from "@/components/conflict-list";
 import ActionButton from "@/components/action-button";
+import { buildApprovalChecklist } from "@/lib/services/approval-checklist";
 import ApprovePanel from "./approve-panel";
 import QuantityCalculator from "./quantity-calculator";
+
+// عنوان تبويب المتصفح حسب السجل المعروض
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const record = await db.formula.findUnique({ where: { id: Number(id) }, select: { code: true, name: true } });
+  return { title: record ? `${record.code} - ${record.name}` : "خلطة غير موجودة" };
+}
 
 export default async function FormulaPage({ params }) {
   const user = await requirePermission("formulas.view");
@@ -89,6 +97,7 @@ export default async function FormulaPage({ params }) {
           <ApprovePanel
             approveAction={approveFormula.bind(null, formula.id)}
             hasConflicts={conflicts.length > 0}
+            checklist={buildApprovalChecklist(materials)}
           />
         </div>
       )}

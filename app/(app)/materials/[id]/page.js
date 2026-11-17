@@ -14,6 +14,13 @@ import { GhsDetails } from "@/components/ghs-display";
 import ActionButton from "@/components/action-button";
 import SafetySummary from "@/components/safety-summary";
 
+// عنوان تبويب المتصفح حسب السجل المعروض
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const record = await db.material.findUnique({ where: { id: Number(id) }, select: { name: true } });
+  return { title: record ? record.name : "مادة غير موجودة" };
+}
+
 export default async function MaterialPage({ params }) {
   const user = await requirePermission("materials.view");
   const { id } = await params;

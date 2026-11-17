@@ -9,6 +9,13 @@ import { executeProductionOrder, cancelProductionOrder } from "@/actions/product
 import { PageHeader, StatusBadge, Alert, formatDate, formatNumber } from "@/components/ui";
 import ActionButton from "@/components/action-button";
 
+// عنوان تبويب المتصفح حسب السجل المعروض
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const record = await db.productionOrder.findUnique({ where: { id: Number(id) }, select: { code: true } });
+  return { title: record ? `أمر إنتاج ${record.code}` : "أمر غير موجود" };
+}
+
 export default async function ProductionOrderPage({ params }) {
   const user = await requirePermission("production.view");
   const { id } = await params;

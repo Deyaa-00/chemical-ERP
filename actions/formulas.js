@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { authorize } from "@/lib/auth";
 import { runAction, ValidationError, text } from "@/lib/action";
 import { checkIncompatibility } from "@/lib/services/incompatibility";
+import { missingChecklistItems } from "@/lib/services/approval-checklist";
 
 // FR-08: إدارة الخلطات، FR-09: مجموع النسب، FR-10: فحص التعارض
 
@@ -111,7 +112,8 @@ export async function updateFormula(formulaId, prevState, formData) {
 }
 
 // اعتماد الخلطة. إذا فيها تعارض يلزم تأكيد صريح من المدير ويُسجَّل اسمه (FR-10)
-export async function approveFormula(formulaId, acknowledgeConflicts) {
+// ويلزم أيضاً تأكيد كل بنود قائمة تحقق المخاطر المبنية من بيانات GHS للمكوّنات
+export async function approveFormula(formulaId, acknowledgeConflicts, checkedItems = []) {
   return runAction(async () => {
     const user = await authorize("formulas.manage");
     const formula = await db.formula.findUnique({
@@ -121,7 +123,14 @@ export async function approveFormula(formulaId, acknowledgeConflicts) {
     if (!formula) throw new ValidationError("الخلطة غير موجودة");
     if (formula.status !== "DRAFT") throw new ValidationError("الخلطة ليست مسودة");
 
-    const conflicts = checkIncompatibility(formula.items.map((item) => item.material));
+    const materials = formula.items.map((item) => item.material);
+    // التحقق على الخادم: لا يكفي تعطيل الزر في الواجهة
+    const missing = missingChecklistItems(materials, checkedItems);
+    if (missing.length > 0) {
+      throw new ValidationError(`أكّد كل بنود قائمة تحقق المخاطر قبل الاعتماد (${missing.length} غير مؤكَّد)`);
+    }
+
+    const conflicts = checkIncompatibility(materials);
     if (conflicts.length > 0 && !acknowledgeConflicts) {
       throw new ValidationError("الخلطة تحتوي على تعارض كيميائي ويلزم تأكيدك قبل الاعتماد");
     }

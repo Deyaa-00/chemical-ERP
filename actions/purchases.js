@@ -80,31 +80,66 @@ export async function decidePurchaseOrder(orderId, approve, reason) {
   });
 }
 
+// المستلَم حتى الآن لكل مادة في الطلب = مجموع الدفعات المسجّلة من هذا الطلب
+async function receivedByMaterial(orderId, client) {
+  const batches = await client.batch.findMany({
+    where: { purchaseOrderId: orderId },
+    select: { materialId: true, initialQuantity: true },
+  });
+  const totals = new Map();
+  for (const b of batches) totals.set(b.materialId, (totals.get(b.materialId) ?? 0) + b.initialQuantity);
+  return totals;
+}
+
 // FR-19: استلام الطلب وتسجيل الكميات كدفعات في المخزون
+// يدعم الاستلام الجزئي: قد يصل جزء من الكمية الآن والباقي لاحقاً على عدة شحنات.
+// كل شحنة تُسجَّل كدفعة مستقلة (لأن لها تاريخ صلاحية خاصاً بها)، ويبقى الطلب
+// «مستلَماً جزئياً» حتى تكتمل كل الكميات أو يغلقه المستخدم يدوياً.
 export async function receivePurchaseOrder(orderId, prevState, formData) {
   return runAction(async () => {
     const user = await authorize("purchases.receive");
     const order = await db.purchaseOrder.findUnique({ where: { id: orderId }, include: { items: true } });
     if (!order) throw new ValidationError("الطلب غير موجود");
-    if (order.status !== "APPROVED") throw new ValidationError("لا يُستلم إلا طلب بحالة «موافَق عليه»");
+    if (order.status !== "APPROVED" && order.status !== "PARTIAL") {
+      throw new ValidationError("لا يُستلم إلا طلب «موافَق عليه» أو «مستلَم جزئياً»");
+    }
+    const closeOrder = text(formData, "closeOrder") === "on";
+    const received = await receivedByMaterial(orderId, db);
 
     const errors = {};
-    const lines = order.items.map((item) => {
-      const quantity = Number(text(formData, `quantity_${item.id}`));
+    const lines = [];
+    for (const item of order.items) {
+      const remaining = Math.max(item.quantity - (received.get(item.materialId) ?? 0), 0);
+      if (remaining === 0) continue; // هذه المادة اكتمل استلامها سابقاً
+
+      const raw = text(formData, `quantity_${item.id}`);
+      const quantity = raw === "" ? 0 : Number(raw);
+      if (!Number.isFinite(quantity) || quantity < 0) {
+        errors[`quantity_${item.id}`] = "كمية غير صحيحة";
+        continue;
+      }
+      if (quantity > remaining) {
+        errors[`quantity_${item.id}`] = `أكبر من المتبقي (${remaining})`;
+        continue;
+      }
+      if (quantity === 0) continue; // لم يصل شيء من هذه المادة في هذه الشحنة
+
       const expiryRaw = text(formData, `expiry_${item.id}`);
       const expiryDate = expiryRaw ? new Date(expiryRaw) : null;
       const locationRaw = text(formData, `location_${item.id}`);
-
-      if (!Number.isFinite(quantity) || quantity <= 0) errors[`quantity_${item.id}`] = "كمية غير صحيحة";
       if (!expiryDate || Number.isNaN(expiryDate.getTime())) {
         errors[`expiry_${item.id}`] = "تاريخ الصلاحية مطلوب";
       } else if (expiryDate < startOfToday()) {
         errors[`expiry_${item.id}`] = "التاريخ منتهٍ";
       }
-      return { item, quantity, expiryDate, locationId: locationRaw ? Number(locationRaw) : null };
-    });
+      lines.push({ item, quantity, expiryDate, locationId: locationRaw ? Number(locationRaw) : null });
+    }
     if (Object.keys(errors).length) throw new ValidationError("تحقق من بيانات الاستلام", errors);
+    if (lines.length === 0 && !closeOrder) {
+      throw new ValidationError("أدخل كمية مستلمة لمادة واحدة على الأقل");
+    }
 
+    let fullyReceived = false;
     await db.$transaction(async (tx) => {
       for (const line of lines) {
         const code = await nextCode("batch", "B", tx);
@@ -121,15 +156,27 @@ export async function receivePurchaseOrder(orderId, prevState, formData) {
           },
         });
       }
+      const totals = await receivedByMaterial(order.id, tx);
+      fullyReceived = order.items.every((item) => (totals.get(item.materialId) ?? 0) >= item.quantity);
       await tx.purchaseOrder.update({
         where: { id: order.id },
-        data: { status: "RECEIVED", receivedById: user.id, receivedAt: new Date() },
+        data: {
+          status: fullyReceived || closeOrder ? "RECEIVED" : "PARTIAL",
+          receivedById: user.id,
+          receivedAt: new Date(),
+        },
       });
     });
 
     revalidatePath("/purchases");
     revalidatePath(`/purchases/${orderId}`);
     revalidatePath("/inventory");
-    return { ok: true, message: "تم الاستلام وإضافة الكميات إلى المخزون" };
+    let message = "تم الاستلام الكامل وإضافة الكميات إلى المخزون";
+    if (!fullyReceived) {
+      message = closeOrder
+        ? "تم إغلاق الطلب دون انتظار بقية الكميات"
+        : "تم تسجيل الشحنة؛ الطلب «مستلَم جزئياً» بانتظار بقية الكميات";
+    }
+    return { ok: true, message };
   });
 }

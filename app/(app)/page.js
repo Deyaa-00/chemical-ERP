@@ -5,6 +5,8 @@ import { getAlerts } from "@/lib/services/inventory";
 import { PageHeader, Alert } from "@/components/ui";
 import AlertsPanel from "@/components/alerts-panel";
 
+export const metadata = { title: "اللوحة الرئيسية" };
+
 // FR-21: اللوحة الرئيسية: الإحصائيات وآخر التنبيهات
 export default async function DashboardPage({ searchParams }) {
   const user = await requirePermission("dashboard.view");
@@ -14,7 +16,7 @@ export default async function DashboardPage({ searchParams }) {
     db.material.count(),
     db.formula.count({ where: { status: "APPROVED" } }),
     db.formula.count({ where: { status: "DRAFT" } }),
-    db.purchaseOrder.count({ where: { status: { in: ["NEW", "APPROVED"] } } }),
+    db.purchaseOrder.count({ where: { status: { in: ["NEW", "APPROVED", "PARTIAL"] } } }),
     db.productionOrder.count({ where: { status: "NEW" } }),
     getAlerts(),
   ]);
