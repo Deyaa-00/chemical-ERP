@@ -2,7 +2,7 @@ import Link from "next/link";
 import { UNITS, EXPIRY_WARNING_DAYS } from "@/lib/constants";
 import { formatDate, formatNumber } from "@/components/ui";
 
-// FR-13: التنبيهات بثلاثة ألوان: أحمر منتهية، أصفر تنتهي قريباً، برتقالي كمية منخفضة
+// FR-13: التنبيهات بثلاثة ألوان: أحمر منتهية وتنتهي قريباً، برتقالي كمية منخفضة
 export default function AlertsPanel({ alerts, limit }) {
   const { expired, expiringSoon, lowStock } = alerts;
   const slice = (list) => (limit ? list.slice(0, limit) : list);
@@ -27,7 +27,7 @@ export default function AlertsPanel({ alerts, limit }) {
       <AlertGroup
         title={`تنتهي خلال ${EXPIRY_WARNING_DAYS} يوماً`}
         count={expiringSoon.length}
-        color="border-yellow-300 bg-yellow-50 text-yellow-800"
+        color="border-red-300 bg-red-50 text-red-800"
       >
         {slice(expiringSoon).map((b) => (
           <li key={b.id}>
