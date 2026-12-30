@@ -1,0 +1,478 @@
+[
+  {
+    "id": 12,
+    "name": "هيبوكلوريت الصوديوم 12%",
+    "seconds": 57.692,
+    "words": 66,
+    "sections": 4,
+    "hazards": 4,
+    "missedHazards": [],
+    "incompat": 6,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 13,
+    "name": "حمض الهيدروكلوريك 33%",
+    "seconds": 44.134,
+    "words": 70,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": [
+      "мин"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "هيدروكسيد الصوديوم (صودا كاوية)",
+    "seconds": 32.348,
+    "words": 57,
+    "sections": 4,
+    "hazards": 1,
+    "missedHazards": [],
+    "incompat": 1,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 15,
+    "name": "حمض الستريك",
+    "seconds": 35.972,
+    "words": 58,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 16,
+    "name": "لوريل إيثر سلفات الصوديوم (SLES)",
+    "seconds": 28.76,
+    "words": 51,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [],
+    "incompat": 0,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 17,
+    "name": "الإيثانول",
+    "seconds": 33.871,
+    "words": 53,
+    "sections": 4,
+    "hazards": 1,
+    "missedHazards": [
+      "H225"
+    ],
+    "incompat": 2,
+    "missedIncompat": [
+      "OXIDIZERS"
+    ],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 18,
+    "name": "بيروكسيد الهيدروجين 35%",
+    "seconds": 59.987,
+    "words": 79,
+    "sections": 4,
+    "hazards": 4,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 5,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 19,
+    "name": "الأمونيا المائية 25%",
+    "seconds": 43.213,
+    "words": 74,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 20,
+    "name": "كلوريد الصوديوم (ملح)",
+    "seconds": 24.193,
+    "words": 48,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [],
+    "incompat": 0,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 21,
+    "name": "ماء منزوع الأيونات",
+    "seconds": 17.12,
+    "words": 45,
+    "sections": 4,
+    "hazards": 0,
+    "missedHazards": [],
+    "incompat": 0,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 22,
+    "name": "عطر الليمون",
+    "note": "no-ghs"
+  },
+  {
+    "id": 23,
+    "name": "حمض الدوديسيل بنزين سلفونيك (LABSA)",
+    "seconds": 41.57,
+    "words": 69,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [
+      "H302",
+      "H314"
+    ],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 24,
+    "name": "حمض الفوسفوريك 85%",
+    "seconds": 34.044,
+    "words": 57,
+    "sections": 4,
+    "hazards": 1,
+    "missedHazards": [],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 25,
+    "name": "حمض الكبريتيك 98%",
+    "seconds": 37.125,
+    "words": 61,
+    "sections": 4,
+    "hazards": 1,
+    "missedHazards": [],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 26,
+    "name": "حمض الأسيتيك (الخليك)",
+    "seconds": 49.298,
+    "words": 72,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [
+      "H226"
+    ],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 27,
+    "name": "حمض الأوكساليك",
+    "seconds": 31.25,
+    "words": 55,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام",
+      "تهوية جيدة"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 28,
+    "name": "هيدروكسيد البوتاسيوم (بوتاس كاوي)",
+    "seconds": 36.368,
+    "words": 60,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 1,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 29,
+    "name": "كربونات الصوديوم (صودا آش)",
+    "seconds": 25.374,
+    "words": 51,
+    "sections": 4,
+    "hazards": 1,
+    "missedHazards": [],
+    "incompat": 1,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 30,
+    "name": "سيليكات الصوديوم",
+    "seconds": 41.343,
+    "words": 69,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [],
+    "incompat": 1,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 31,
+    "name": "EDTA رباعي الصوديوم",
+    "seconds": 32.876,
+    "words": 65,
+    "sections": 4,
+    "hazards": 2,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 1,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 32,
+    "name": "أحادي إيثانول أمين (MEA)",
+    "seconds": 48.185,
+    "words": 73,
+    "sections": 4,
+    "hazards": 4,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 33,
+    "name": "ثلاثي إيثانول أمين (TEA)",
+    "seconds": 27.225,
+    "words": 49,
+    "sections": 4,
+    "hazards": 1,
+    "missedHazards": [],
+    "incompat": 3,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 34,
+    "name": "الكحول الإيزوبروبيلي",
+    "seconds": 45.693,
+    "words": 69,
+    "sections": 4,
+    "hazards": 3,
+    "missedHazards": [
+      "H225",
+      "H336"
+    ],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 35,
+    "name": "الغليسرين",
+    "seconds": 18.175,
+    "words": 45,
+    "sections": 4,
+    "hazards": 0,
+    "missedHazards": [],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 36,
+    "name": "بروبيلين غليكول",
+    "seconds": 18.749,
+    "words": 45,
+    "sections": 4,
+    "hazards": 0,
+    "missedHazards": [],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 37,
+    "name": "الأسيتون",
+    "seconds": 49.709,
+    "words": 73,
+    "sections": 4,
+    "hazards": 3,
+    "missedHazards": [],
+    "incompat": 2,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 38,
+    "name": "بيركربونات الصوديوم",
+    "seconds": 43.534,
+    "words": 71,
+    "sections": 4,
+    "hazards": 3,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 5,
+    "missedIncompat": [
+      "ACIDS_WEAK"
+    ],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 39,
+    "name": "ثنائي كلورو أيزوسيانورات الصوديوم (أقراص الكلور)",
+    "seconds": 53.581,
+    "words": 73,
+    "sections": 4,
+    "hazards": 6,
+    "missedHazards": [
+      "H302"
+    ],
+    "incompat": 6,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  },
+  {
+    "id": 40,
+    "name": "لوراميدوبروبيل بيتائين (بيتائين)",
+    "seconds": 35.574,
+    "words": 59,
+    "sections": 4,
+    "hazards": 4,
+    "missedHazards": [],
+    "incompat": 0,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [
+      "إغلاق العبوة بإحكام"
+    ],
+    "foreign": []
+  },
+  {
+    "id": 41,
+    "name": "كبريتات الصوديوم",
+    "seconds": 13.402,
+    "words": 39,
+    "sections": 4,
+    "hazards": 0,
+    "missedHazards": [],
+    "incompat": 0,
+    "missedIncompat": [],
+    "extraIncompat": [],
+    "unsupported": [],
+    "foreign": []
+  }
+]
